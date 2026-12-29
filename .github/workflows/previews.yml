@@ -1,0 +1,24 @@
+name: previews
+run-name: previews ${{ inputs.job_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      job_id: {required: true, type: string}
+permissions:
+  contents: read
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [nightcards, liquidglass, captionstage, neon, phonefocus]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-audit --no-fund && npx remotion browser ensure
+      - run: mkdir -p out && node previews.mjs ${{ matrix.template }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'previews-${{ matrix.template }}', path: out/, retention-days: 3, compression-level: 0}
