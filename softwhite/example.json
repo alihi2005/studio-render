@@ -1,0 +1,5 @@
+{"color":"blue","background":"cream","duration":10,"scenes":[
+{"title":"عنوان صحنه‌ی اول","sub":"توضیح کوتاه","element":{"type":"icon","icon":"💡"}},
+{"title":"سه نکته","element":{"type":"items","items":["نکته‌ی یک","نکته‌ی دو","نکته‌ی سه"]}},
+{"title":"مقایسه","element":{"type":"bars","items":[{"label":"الف","value":40},{"label":"ب","value":90}]}},
+{"title":"ذخیره کن","element":{"type":"button","label":"ذخیره"}}]}
