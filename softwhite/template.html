@@ -99,5 +99,7 @@ window.seek=t=>{let i=0;while(i<N-1&&t+.2>=ST[i+1])i++;const st=ST[i],len=LN[i],
  const dir=i%2?1:-1,z=1+.045*(u/len)+.035*goo;cam.style.transform=`translate(${dir*14*(u/len-.5)*(1-goo)}px,0) scale(${z}) rotate(${dir*.7*(u/len-.5)*(1-goo)}deg)`;
  const words=(x,dl)=>esc(x).split(' ').map((w,j)=>{const q=S(u-dl-j*.07+(i?0:.45),.5,.72);return `<span class="w" style="opacity:${cl(q)*out};transform:translateY(${(1-q)*55}px);filter:blur(${Math.max(0,1-q)*12}px)">${w}</span>`}).join(' ');
  tt.innerHTML=`<h1>${words(SCN[i].title,.02)}</h1><p>${words(SCN[i].sub,.18)}</p>`;fit()};
+// نام مجموعه، کوچک بالای تصویر
+if(IN.brand&&IN.brand.name)document.body.insertAdjacentHTML('beforeend',`<div style="position:fixed;top:44px;left:0;right:0;display:flex;justify-content:center;z-index:9"><div style="background:rgba(0,0,0,.45);color:#fff;border-radius:28px;padding:8px 30px;text-align:center;line-height:1.45"><div style="font-size:38px;font-weight:800">${esc(IN.brand.name)}</div><div style="font-size:24px">${esc(IN.brand.sub)}</div></div></div>`);
 window.DURATION=TOT;seek(0);
 </script></html>
