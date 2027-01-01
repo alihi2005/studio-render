@@ -8,7 +8,7 @@
  *   direction        "rtl" | "ltr"
  *   motif            SVG path inside a 400x400 box, chosen to fit the topic (faded background shape)
  *   scenes[]         { seconds, transition?, alertColor?, chip?, footer?, image?, blocks[] }
- *     transition     how the scene ENTERS: "drop" (default) | "whip" | "scan" | "ripple"
+ *     transition     how the scene ENTERS: "drop" (default) | "whip" | "ripple"
  *     alertColor     warning tint + glitch bars during the scene
  *     chip           short pill above the blocks (max 24 chars)
  *     footer         short pill below the blocks (max 24 chars)
@@ -56,7 +56,7 @@ export type Block =
   | {type: 'chart'; title?: string; values: number[]; level?: number}
   | {type: 'button'; text: string; note?: string}
   | {type: 'cta'; text: string};
-export type Scene = {seconds: number; transition?: 'drop' | 'whip' | 'scan' | 'ripple'; alertColor?: string; chip?: string; footer?: string; image?: string; blocks: Block[]};
+export type Scene = {seconds: number; transition?: 'drop' | 'whip' | 'ripple'; alertColor?: string; chip?: string; footer?: string; image?: string; blocks: Block[]};
 export type Props = {backgroundColor: string; accentColor: string; elementColor: string; textColor: string; direction: 'rtl' | 'ltr'; motif?: string; scenes: Scene[]};
 
 export const getDurationInFrames = (p: Props, fps = 30) => Math.max(1, p.scenes.reduce((a, s) => a + Math.round(s.seconds * fps), 0));
@@ -234,7 +234,6 @@ const SceneView: React.FC<{s: Scene; t: Theme; f: number; dur: number; rtl: bool
       </div>
       {s.footer && <div style={{...pill(t, false), opacity: ramp(f, dur * 0.55, dur * 0.65)}}>{s.footer}</div>}
     </AbsoluteFill>
-    {tr === 'scan' && f < 18 && <div style={{position: 'absolute', top: 0, bottom: 0, left: ramp(f, 0, 18) * 1080, width: 8, background: t.accent, boxShadow: `0 0 90px 40px ${mix(t.accent, 55)}`}} />}
     {tr === 'ripple' && f < 24 && <AbsoluteFill style={{opacity: 1 - f / 24, backgroundImage: `radial-gradient(${t.accent} 3px, transparent 4px)`, backgroundSize: '26px 26px',
       WebkitMaskImage: `radial-gradient(circle at 50% 50%, transparent ${f * 55 - 130}px, #000 ${f * 55}px, transparent ${f * 55 + 150}px)`}} />}
     {s.alertColor && <AbsoluteFill style={{opacity: ramp(f, dur * 0.55, dur * 0.65) * (1 - out)}}>
